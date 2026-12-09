@@ -1,0 +1,50 @@
+chapter MLEnv
+
+(* Part I: the type system of S. Nishizaki, "A Polymorphic Environment Calculus and its
+   Type-Inference Algorithm", Higher-Order and Symbolic Computation 13 (2000) 239-278, after
+   the minimal corrections (notes G1-G49), and the counterexamples to its claims.
+   Item numbers are those of the 2000 paper. *)
+
+session LambdaEnv2_Base in LambdaEnv2 = "HOL-Library" +
+  description "Base session: an earlier formalization, by the same author, of the simply typed
+    environment calculus of S. Nishizaki, Simply typed lambda calculus with first-class
+    environments, Publ. RIMS 30 (1994).  It contains abstract rewriting, the terms of
+    lambda_env with the weak reduction and its confluence, the monomorphic types and
+    environment types, the simple typing, type substitution and unification."
+  options [document = false, timeout = 3600]
+  theories
+    ARS
+    Untyped_Syntax
+    Weak_Reduction
+    Sigma
+    Confluence
+    Types
+    Typing
+    ARS_SN
+    Type_Subst
+    Unification
+
+session MLEnv = LambdaEnv2_Base +
+  description "The calculus lambda_env and the type system of the 2000 paper after the minimal
+    corrections: reduction and confluence (Untyped), the translation semantics (Lambda_Calculus,
+    Semantics), polytypes (Polytypes), the ML-polymorphic type system (ML_Typing), the generic
+    instance relation and the syntax-directed type system (Generic_Instance, Syntax_Directed),
+    subject reduction (Subject_Reduction), unification (Unify), type inference (Infer), and the
+    counterexamples: Theorems 9 and 10 (Infer, Infer_Examples), the non-terminating printed
+    unification transformation (Unify_Original), and a closed term without a principal typing
+    (No_Principal)."
+  options [document = false, timeout = 3600]
+  theories
+    Untyped
+    Lambda_Calculus
+    Semantics
+    Polytypes
+    ML_Typing
+    Generic_Instance
+    Syntax_Directed
+    Subject_Reduction
+    Unify
+    Unify_Original
+    Infer
+    Infer_Examples
+    No_Principal
